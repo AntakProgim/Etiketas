@@ -1352,6 +1352,359 @@ export const TOPICS: Topic[] = [
         `
       }
     ]
+  },
+  {
+    id: 'family_youth',
+    title: 'Šeima, vaikai ir paaugliai',
+    description: 'Vaikų mandagumo taisyklės, pagarba šeimoje, tėvystės išmintis ir šaunių paauglių auginimas.',
+    iconName: 'HeartHandshake',
+    color: 'rose',
+    imageUrl: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80',
+    lessons: [
+      {
+        id: 'raising_teens',
+        title: 'Kaip išauklėti šaunius paauglius',
+        imageUrl: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80',
+        content: `
+          <div class="bg-rose-50 dark:bg-rose-900/20 p-5 rounded-2xl border border-rose-200 dark:border-rose-800 mb-6">
+            <p class="italic text-gray-700 dark:text-gray-300 font-serif">
+              „Mažų vaikų mamos manęs kartais teiraujasi, kaip išauklėti šaunius paauglius. Į šį klausimą pirmiausia atsakau, kad neturiu žalio supratimo. Mano vaikai yra tokie, kokie yra, nepaisant to, jog aš jų motina... Iš tiesų noriu jus paraginti užmiršti įsitikinimą, kad paaugliai yra paniurusios, piktos būtybės, kurios tranko durimis ir nepakenčia savo tėvų. Kai kurie taip daro, tačiau didžioji dauguma – ne.“
+            </p>
+          </div>
+
+          <h3 class="text-xl font-serif font-bold mb-3 text-primary-800 dark:text-primary-300">Tikroji paauglių prigimtis</h3>
+          <p class="mb-4 text-gray-700 dark:text-gray-300">
+            Paaugliai yra nuostabūs. Jie linksmi, sumanūs, trokštantys patikti ir amžinai išalkę. Jie kilnios širdies, ištroškę meilės bei pripažinimo. Jie krečia išdaigas ir turi geriausią humoro jausmą. Tai, kad auginate paauglius, priimkite kaip privilegiją, o ne naštą. Jie nuovokesni, nei atrodo – akimirksniu perpras, ką jiems jaučiate.
+          </p>
+
+          <h3 class="text-xl font-serif font-bold mb-4 text-primary-800 dark:text-primary-300">Pasiteisinusios paauglių auginimo taisyklės</h3>
+
+          <div class="space-y-6 mb-8">
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">1. Mylėkite juos be galo, be krašto</h4>
+              <p class="text-gray-700 dark:text-gray-300 mb-2">
+                Mylėkite juos besąlygiškai – netgi tai, kas juose kartais erzina. Mylėkite ne tik už jų nuveiktus darbus, bet ir už geras intencijas. Žodžiais ir veiksmais kasdien parodykite, kaip jais žavitės.
+              </p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm italic">
+                Mylėkite jų susiglamžiusius marškinėlius, akį rėžiančiomis spalvomis išpurkštus plaukus, nedailią rašyseną, spuoguotus skruostus, išsiblaškymą ir ištįsusias galūnes. Šios detalės – įstabaus, stebuklingo augimo proceso ženklai. Iš jų vieną dieną išaugs atsakingas žmogus, mylintis vyras, tėvas, žmona ar mama. Būti tokio augimo liudininku – tikra dovana.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">2. Klausykitės ir rodykite nuoširdų dėmesį</h4>
+              <p class="text-gray-700 dark:text-gray-300 mb-2">
+                Kai grįždami iš mokyklos jie žengia pro namų duris, turite keletą brangių minučių sužinoti, kokia buvo jų diena. Pasitikite su džiugesiu. Padėkite į šalį telefoną. Nešvaistykite šių minučių valgio ruošimui ar plepėjimui su kitais.
+              </p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">
+                Žiūrėkite jiems į akis ir klausykitės. Mokinio kasdienybė gali būti išties nelengva. Neskubėkite dalyti patarimų, kol jų neprašo, ir nepamokslaukite. Tiesiog klausykitės – tai leidžia jiems pasijusti svarbiems ir vertingiems.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">3. Dažniau sakykite „taip“ nei „ne“</h4>
+              <p class="text-gray-700 dark:text-gray-300">
+                Pasaulis jiems dažnai sako „ne“, o ateityje jie ne kartą išgirs abejones savo gabumais. Būkite tuo balsu, kuris teigia: „Taip, tu gali! Užsispyrimu ir sunkiu darbu tu pasieksi viską“. Leiskite jiems kasdien išeiti iš namų jausdamiesi drąsūs ir nenugalimi.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">4. Dažnai sakykite „ne“ ten, kur slypi pavojus</h4>
+              <p class="text-gray-700 dark:text-gray-300">
+                Privalote sakyti griežtą „ne“ tose situacijose, kuriose kyla pavojus. Neleiskite į vakarėlius su bendraamžių spaudimu vartoti svaigalus ar abejotinas naktines kompanijas. Būkite tėvai: nubrėžkite aiškias ribas dėl fizinio ir moralinio saugumo.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">5. Maitinkite juos. Gausiai</h4>
+              <p class="text-gray-700 dark:text-gray-300">
+                Maitinkite ne tik savo paauglius, bet ir jų draugus. Šie organizmai auga milžinišku greičiu, jiems reikia energijos. Kai draugai žino, kad jūsų namuose visada laukia skanus maistas ir svetingumas, jie mielai leis laiką pas jus. Tai puiki proga pažinti vaiko bičiulius ir kartu viena akimi stebėti jų aplinką.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">6. Nesijaudinkite dėl mažmožių</h4>
+              <p class="text-gray-700 dark:text-gray-300 mb-2">
+                Numesta kuprinė svetainės viduryje ar netvarkingi drabužiai nebūtinai reiškia tingumą. Prieš pradedant priekaištauti, įlipkite į jų batus. Galbūt jie jaučiasi išsekę ir jiems reikia minutėlės ramybės. Bent akimirkai užsimerkite prieš netvarką ir apglėbkite vaiką. Pasikalbėkite apie jo pasaulį, svajones, ir tik tada paprašykite susitvarkyti.
+              </p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">
+                Pasirinkite tinkamą laiką tvarkos taisyklėms: geriau rečiau, bet aiškiai ir be nuolatinio niurzgėjimo. Kai prašymas pagrįstas ramiu autoritetu, paaugliai jį įvykdo daug noriau.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100 mb-2">7. Atsitraukite ir grožėkitės stebuklu</h4>
+              <p class="text-gray-700 dark:text-gray-300">
+                Jeigu leisite, šios nuostabios būtybės atvers savo širdis ir mylės karščiau, nei galite įsivaizduoti. Tai gabūs, jautrūs, mąslūs ir stiprūs žmonės. Jiems reikia jausti, kad jais didžiuojatės ir jais tikite.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-sm text-gray-500 dark:text-gray-400 italic pt-4 border-t border-gray-100 dark:border-slate-700">
+            Pagal upworthy.com skelbtą Christie Halverson tekstą | Parengė Dangė Vitkienė, bernardinai.lt
+          </p>
+        `,
+        scenarios: [
+          {
+            role: 'student',
+            situation: 'Grįžęs iš mokyklos jautiesi pavargęs, prislėgtas prasto kontrolinio pažymio ar konfliktų klasėje, o tėvai iškart klausinėja.',
+            action: 'Nusiramink, netrankyk durų, o ramiai pasakyk: „Man reikia 15 minučių pailsėti, po to papasakosiu, kaip praėjo diena.“',
+            explanation: 'Aiškus savo poreikio išsakymas be pykčio padeda tėvams suprasti tavo būseną ir sukuria saugų pokalbio pagrindą.'
+          },
+          {
+            role: 'employee',
+            situation: 'Po ilgos darbo dienos grįžtate namo ir matote kambario viduryje numestus paauglio daiktus.',
+            action: 'Neniurzgėkite nuo slenksčio: pasisveikinkite, apkabinkite vaiką, pasidomėkite jo savijauta ir tik vėliau ramiai sutarkite dėl kambario susitvarkymo.',
+            explanation: 'Emocinis ryšys ir tarpusavio supratimas suteikia daug geresnių rezultatų nei impulsyvi kritika dėl smulkmenų.'
+          },
+          {
+            role: 'all',
+            situation: 'Bendraamžių vakarėlyje siūloma rizikinga veikla ar svaigalai, o tėvų nustatyta taisyklė reikalauja grįžti laiku.',
+            action: 'Tvirtai pasakykite: „Mano tėvai nustatė aiškias taisykles ir aš jų laikausi“, arba pasinaudokite tėvais kaip pasiteisinimu saugiai palikti renginį.',
+            explanation: 'Tėvų nubrėžtos saugumo ribos suteikia paaugliui tvirtą užnugarį atsispirti neigiamam grupės spaudimui.'
+          }
+        ]
+      },
+      {
+        id: 'kids_manners_25',
+        title: '25 mandagumo taisyklės vaikams',
+        imageUrl: 'https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80',
+        content: `
+          <div class="bg-amber-50 dark:bg-amber-900/20 p-5 rounded-2xl border border-amber-200 dark:border-amber-800 mb-6">
+            <p class="text-gray-700 dark:text-gray-300">
+              Vaikai ne visada tyčia elgiasi nemandagiai. Kartais jie tiesiog dar nežino, kad nedera pertraukinėti, krapštyti nosies ar garsiai aptarinėti praeivių išvaizdos. Šios 25 mandagumo taisyklės padeda šeimoje išugdyti taktiškus, malonius ir visur laukiamus jaunus žmones.
+            </p>
+          </div>
+
+          <h3 class="text-xl font-serif font-bold mb-4 text-primary-800 dark:text-primary-300">25 esminės mandagumo taisyklės</h3>
+
+          <div class="grid gap-3 mb-8">
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">1</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Sakyk „prašau“.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Kai ko nors prašai (namuose, mokykloje, parduotuvėje), visada pridėk žodį „prašau“.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">2</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Sakyk „ačiū“.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Kai ką nors gauni – daiktą, pagalbą ar paslaugą – nuoširdžiai padėkok.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">3</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Nepertraukinėk kalbančiųjų.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Nepertraukinėk kalbančių suaugusiųjų ar draugų, nebent nutiko kas nors netikėto ar skubaus. Suaugusieji pastebės tave ir atsakys pabaigę mintį.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">4</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Pradėk nuo žodžio „atsiprašau“.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei būtinai reikia skubiai įsiterpti į pokalbį ar kreiptis į užsiėmusį žmogų, ištark „atsiprašau“ – tai mandagiausias būdas atkreipti dėmesį.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">5</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Atsiklausk leidimo.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei abejoji, ar galima kažką daryti, paimti ar eiti, pirmiausia atsiklausk. Taip niekada neteks gailėtis.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">6</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Pasilaikyk negatyvą sau.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Pasauliui neįdomūs nuolatiniai skundai ar garsus reiškimas, kas tau nepatinka. Negatyvią nuomonę pasilaikyk sau ar privačiai aptark su draugais, suaugusiesiems nereikia jos girdėti.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">7</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Nekomentuok fizinių ypatumų.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Niekada nekomentuok žmonių kūno sudėjimo, svorio, ūgio ar kitų fizinių ypatumų, nebent nori pasakyti komplimentą – jie visada sveikintini.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">8</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Atsakyk ir paklausk atgal.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Kai žmonės klausia, kaip gyveni, atsakyk, o tada būtinai pasiteirauk, kaip jie laikosi.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">9</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Padėkok draugo tėvams svečiuose.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Pažaidus pas draugą namuose, padėkok jo ar jos tėvams, kad leido pasisvečiuoti, ir už smagiai praleistą laiką.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">10</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Pasibelski į uždarytas duris.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei durys uždarytos, visada pasibelski ir palauk, kol atidarys arba pakvies įeiti.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">11</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Prisistatyk skambindamas telefonu.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Kai paskambini telefonu, pirmiausia prisistatyk, o tada paklausk, ar gali pasikalbėti su bičiuliu, kuriam skambini.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">12</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Padėkok už gautą dovaną.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Visada padėkok už bet kokią gautą dovaną. Elektroninių laiškų amžiuje ypač maloni staigmena yra ranka rašytas padėkos laiškutis.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">13</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Niekada nesikeiksnok.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Niekada nesikeiksnok prie suaugusiųjų ir viešumoje. Suaugusieji tuos žodžius jau yra girdėję, jiems jie atrodo nemalonūs, nebrandūs ir nuobodūs.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">14</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Nepravardžiuok žmonių.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Nepravardžiuok žmonių negražiais žodžiais – kreipkis į juos pagarbiai.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">15</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Nesišaipyk iš kitų.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jokiais būdais nesišaipyk iš žmonių. Šaipymasis parodo tavo paties silpnumą, o tyčiotis yra tiesiog žiauru.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">16</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Elkis pagarbiai renginiuose.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Net jei spektaklis ar renginys nuobodokas, ramiai, tyliai sėdėk ir netrukdyk kitiems. Atlikėjai ir renginio vedėjai labai stengiasi.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">17</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Atsitrenkęs pasakyk „atsiprašau“.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei į ką nors netyčia atsitrenkei ar užkliudei, iš karto pasakyk „atsiprašau“.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">18</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Prisidenk burną ir nekrapštyk nosies.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei kosėji ar čiaudėji, prisidenk burną (geriausia alkūne ar nosine). Viešoje vietoje niekada nekrapštyk nosies.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">19</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Prilaikyk duris.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Eidamas pro duris pažiūrėk atgal – galbūt kažkas eina iš paskos, tada mandagiai prilaikyk duris.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">20</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Paklausk, ar gali padėti.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei matai, kad tėvai, mokytojas ar kaimynė kažką dirba, paklausk, galbūt gali padėti. Jei atsakys „taip“, padėk – išmoksi daug naujų dalykų.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">21</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Padėk šypsodamasis.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei kas iš suaugusiųjų ar draugų paprašo paslaugos, nesiraukyk, padėk šypsodamasis.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">22</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Nepamiršk padėkoti už pagalbą.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei kas nors tau padėjo, nuoširdžiai padėkok. Tas žmogus tikrai vėl mielai tau padės ateityje.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">23</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Valgyk su valgymo įrankiais.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Jei nemoki tinkamai jų laikyti, paprašyk tėvų ar mokytojų pamokyti arba stebėk, kaip valgo suaugusieji.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">24</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Pasitiesk servetėlę ant kelių.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Prieš valgant ant kelių pasitiesk servetėlę. Prireikus nusivalyk ja burną.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 shadow-sm">
+              <span class="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 font-bold flex items-center justify-center text-sm mr-3 flex-shrink-0">25</span>
+              <div>
+                <strong class="text-gray-900 dark:text-white">Nesiek patiekalų per visą stalą.</strong>
+                <p class="text-gray-600 dark:text-gray-300 text-sm mt-0.5">Nesiek patiekalų lėkščių per stalą virš kitų maisto – mandagiai paprašyk, kad paduotų arčiau sėdintys.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-sm text-gray-500 dark:text-gray-400 italic pt-4 border-t border-gray-100 dark:border-slate-700">
+            Šaltinis: parents.com | Parengė Dangė Vitkienė, bernardinai.lt
+          </p>
+        `,
+        scenarios: [
+          {
+            role: 'student',
+            situation: 'Buvote svečiuose pas klasės draugą gimtadienio šventėje ir ruošiatės išeiti į namus.',
+            action: 'Prieikite prie draugo tėvų, nusišypsokite ir pasakykite: „Labai ačiū už priėmimą, skanias vaišes ir puikų laiką!“',
+            explanation: 'Asmeninė padėka šeimininkams rodo gerą auklėjimą, pagarbą ir palieka puikų įspūdį.'
+          },
+          {
+            role: 'employee',
+            situation: 'Prie bendro šeimos ar renginio stalo vaikas nori pasiekti kitoje stalo pusėje esančias vaišes.',
+            action: 'Paraginkite vaiką pasinaudoti 25-ąja taisykle – mandagiai paprašyti: „Gal galėtumėte paduoti lėkštę, prašau?“',
+            explanation: 'Taktikos mokymasis ramioje aplinkoje formuoja teisingus bendravimo įpročius.'
+          },
+          {
+            role: 'all',
+            situation: 'Einant pro duris mokykloje, biure ar prekybos centre, iš paskos žingsniuoja kitas žmogus.',
+            action: 'Dirstelėkite atgal ir palaikykite duris ateinančiam.',
+            explanation: 'Tai viena paprasčiausių ir universaliausių kasdienio mandagumo taisyklių.'
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -2591,5 +2944,29 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctIndex: 2,
     explanation: 'Pietų šalyse asmeninė erdvė yra mažesnė nei Šiaurės Europoje. Tai rodo draugiškumą, o ne agresiją.'
+  },
+  {
+    id: 'q104',
+    question: 'Ką daryti prie bendro stalo, jei norite pasiekti toliau stovintį patiekalą?',
+    options: [
+      'Atsistoti ir pasiekti ranka per stalą virš kitų lėkščių',
+      'Mandagiai paprašyti arčiau sėdinčio žmogaus paduoti patiekalą',
+      'Pasiekti su ilgu stalo įrankiu',
+      'Palaukti, kol kas nors atspės jūsų norą'
+    ],
+    correctIndex: 1,
+    explanation: 'Pagal stalo ir mandagumo taisykles niekada nereikėtų tiesti rankos per stalą ar virš kitų maisto – mandagu paprašyti arčiau sėdinčiojo perduoti indą.'
+  },
+  {
+    id: 'q105',
+    question: 'Koks tėvų elgesys labiausiai padeda kurti pasitikėjimą bendraujant su iš mokyklos grįžusiu paaugliu?',
+    options: [
+      'Iškart pradėti priekaištauti dėl numestos kuprinės ar netvarkos kambaryje',
+      'Nuo slenksčio dalyti nepageidaujamus patarimus ir pamokslauti',
+      'Nuoširdžiai pasitikti, padėti į šalį telefoną, išklausyti ir parodyti empatiją',
+      'Visiškai ignoruoti ir laukti, kol pats pradės kalbėti'
+    ],
+    correctIndex: 2,
+    explanation: 'Pirmosios minutės grįžus namo yra itin brangios: nuoširdus dėmesys, akių kontaktas ir išklausymas be pamokslavimo leidžia paaugliui pasijusti svarbiam ir vertinamam.'
   }
 ];

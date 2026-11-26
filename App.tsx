@@ -1,16 +1,61 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Navigation from './components/Navigation';
 import TopicCard from './components/TopicCard';
 import LessonView from './components/LessonView';
 import FullGuideView from './components/FullGuideView';
 import { ViewState, Topic, Lesson, UserRole } from './types';
 import { TOPICS, APP_TITLE, APP_SUBTITLE } from './constants';
-import { ArrowLeft, CheckCircle, ImageOff } from 'lucide-react';
+import { ArrowLeft, CheckCircle, ImageOff, Search, X, BookOpen } from 'lucide-react';
+
+const stripHtml = (html: string): string => {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+};
+
+const normalizeText = (text: string): string => {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+};
+
+const getSearchSnippet = (plainText: string, keywords: string[]): string => {
+  if (!plainText) return '';
+  const normalizedPlain = normalizeText(plainText);
+  let matchIndex = -1;
+
+  for (const kw of keywords) {
+    const idx = normalizedPlain.indexOf(kw);
+    if (idx !== -1) {
+      matchIndex = idx;
+      break;
+    }
+  }
+
+  if (matchIndex === -1) {
+    return plainText.length > 140 ? `${plainText.slice(0, 140).trim()}...` : plainText;
+  }
+
+  const start = Math.max(0, matchIndex - 50);
+  const end = Math.min(plainText.length, matchIndex + 110);
+  const prefix = start > 0 ? '...' : '';
+  const suffix = end < plainText.length ? '...' : '';
+  return `${prefix}${plainText.slice(start, end).trim()}${suffix}`;
+};
 
 function App() {
   const [currentView, setCurrentView] = useState<ViewState>(ViewState.HOME);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
+  const [cameFromSearch, setCameFromSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [imgErrors, setImgErrors] = useState<Set<string>>(new Set());
 
   // User Role State
@@ -37,30 +82,96 @@ function App() {
     localStorage.setItem('completedLessons', JSON.stringify(Array.from(completedLessons)));
   }, [completedLessons]);
 
+  const trimmedQuery = searchQuery.trim();
+
+  const searchResults = useMemo(() => {
+    if (!trimmedQuery) return [];
+    const keywords = normalizeText(trimmedQuery).split(/\s+/).filter(Boolean);
+    if (keywords.length === 0) return [];
+
+    const results: Array<{
+      lesson: Lesson;
+      topic: Topic;
+      snippet: string;
+      score: number;
+    }> = [];
+
+    for (const topic of TOPICS) {
+      const normalizedTopicTitle = normalizeText(topic.title);
+      for (const lesson of topic.lessons) {
+        const plainContent = stripHtml(lesson.content);
+        const scenariosText = (lesson.scenarios || [])
+          .map(s => `${s.situation} ${s.action} ${s.explanation}`)
+          .join(' ');
+
+        const normalizedLessonTitle = normalizeText(lesson.title);
+        const normalizedCombined = normalizeText(
+          `${lesson.title} ${topic.title} ${plainContent} ${scenariosText}`
+        );
+
+        const matchesAll = keywords.every(kw => normalizedCombined.includes(kw));
+        if (!matchesAll) continue;
+
+        let score = 0;
+        for (const kw of keywords) {
+          if (normalizedLessonTitle.includes(kw)) score += 3;
+          if (normalizedTopicTitle.includes(kw)) score += 1;
+        }
+
+        const snippetSource = plainContent || scenariosText;
+        results.push({
+          lesson,
+          topic,
+          snippet: getSearchSnippet(snippetSource, keywords),
+          score,
+        });
+      }
+    }
+
+    return results.sort((a, b) => b.score - a.score);
+  }, [trimmedQuery]);
+
   const handleTopicClick = (topic: Topic) => {
     setSelectedTopic(topic);
+    setCameFromSearch(false);
     setCurrentView(ViewState.TOPIC);
   };
 
   const handleLessonClick = (lesson: Lesson) => {
     setSelectedLesson(lesson);
+    setCameFromSearch(false);
+    setCurrentView(ViewState.LESSON);
+  };
+
+  const handleSearchLessonClick = (lesson: Lesson, topic: Topic) => {
+    setSelectedTopic(topic);
+    setSelectedLesson(lesson);
+    setCameFromSearch(true);
     setCurrentView(ViewState.LESSON);
   };
 
   const handleBackToTopics = () => {
     setSelectedTopic(null);
+    setCameFromSearch(false);
     setCurrentView(ViewState.HOME);
   };
 
   const handleBackToLessons = () => {
     setSelectedLesson(null);
-    setCurrentView(ViewState.TOPIC);
+    if (cameFromSearch) {
+      setSelectedTopic(null);
+      setCameFromSearch(false);
+      setCurrentView(ViewState.HOME);
+    } else {
+      setCurrentView(ViewState.TOPIC);
+    }
   };
 
   const handleNavChange = (view: ViewState) => {
     setCurrentView(view);
     if (view === ViewState.HOME) setSelectedTopic(null);
     setSelectedLesson(null);
+    setCameFromSearch(false);
   };
 
   const toggleLessonComplete = (lessonId: string) => {
@@ -106,17 +217,140 @@ function App() {
           {/* Content Area */}
           <div className="animate-fade-in-up">
             
-            {/* HOME VIEW: List of Topics */}
+            {/* HOME VIEW: Search + List of Topics */}
             {currentView === ViewState.HOME && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {TOPICS.map((topic) => (
-                  <TopicCard 
-                    key={topic.id} 
-                    topic={topic} 
-                    completedLessons={completedLessons}
-                    onClick={() => handleTopicClick(topic)} 
-                  />
-                ))}
+              <div>
+                {/* Search Bar */}
+                <div className="mb-8">
+                  <div className="relative">
+                    <Search className="w-5 h-5 text-gray-400 dark:text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Ieškoti pamokų pagal raktinius žodžius (pvz., pasisveikinimas, apranga, stalas)..."
+                      aria-label="Ieškoti pamokų pagal raktinius žodžius"
+                      className="w-full pl-12 pr-11 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        aria-label="Išvalyti paiešką"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Search Results or Topics Grid */}
+                {trimmedQuery ? (
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <h3 className="text-xl font-serif font-bold text-gray-900 dark:text-white pl-3 border-l-4 border-primary-500">
+                        Paieškos rezultatai ({searchResults.length})
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        className="text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline"
+                      >
+                        Rodyti visas temas
+                      </button>
+                    </div>
+
+                    {searchResults.length > 0 ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {searchResults.map(({ lesson, topic, snippet }) => {
+                          const isCompleted = completedLessons.has(lesson.id);
+                          const hasError = imgErrors.has(lesson.id);
+                          return (
+                            <div
+                              key={lesson.id}
+                              onClick={() => handleSearchLessonClick(lesson, topic)}
+                              className={`bg-white dark:bg-slate-800 rounded-xl shadow-sm hover:shadow-md transition-all cursor-pointer border overflow-hidden flex flex-col relative ${
+                                isCompleted
+                                  ? 'border-green-200 dark:border-green-800'
+                                  : 'border-gray-100 dark:border-slate-700 hover:border-primary-200 dark:hover:border-primary-700'
+                              }`}
+                            >
+                              {isCompleted && (
+                                <div className="absolute top-3 right-3 bg-white dark:bg-slate-700 rounded-full p-1 shadow-md z-10">
+                                  <CheckCircle className="w-5 h-5 text-green-500" />
+                                </div>
+                              )}
+                              <div className="h-36 w-full overflow-hidden bg-gray-100 dark:bg-slate-700 relative">
+                                {lesson.imageUrl && !hasError ? (
+                                  <img
+                                    src={lesson.imageUrl}
+                                    alt={lesson.title}
+                                    onError={() => handleImageError(lesson.id)}
+                                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                                  />
+                                ) : (
+                                  <div className="w-full h-full flex items-center justify-center bg-primary-50 dark:bg-slate-700">
+                                    <ImageOff className="w-8 h-8 text-primary-200 dark:text-slate-500" />
+                                  </div>
+                                )}
+                                <div className="absolute bottom-2 left-3">
+                                  <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-white/90 dark:bg-slate-900/85 text-primary-800 dark:text-primary-300 shadow-sm backdrop-blur-sm">
+                                    <BookOpen className="w-3.5 h-3.5 mr-1.5" />
+                                    {topic.title}
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                  <h4 className="text-lg font-bold text-gray-800 dark:text-white mb-2">
+                                    {lesson.title}
+                                  </h4>
+                                  {snippet && (
+                                    <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3 mb-3">
+                                      {snippet}
+                                    </p>
+                                  )}
+                                </div>
+                                <p className="text-primary-600 dark:text-primary-400 text-sm font-medium">
+                                  Skaityti pamoką &rarr;
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 p-10 text-center shadow-sm">
+                        <Search className="w-10 h-10 text-gray-300 dark:text-slate-600 mx-auto mb-3" />
+                        <h4 className="text-lg font-serif font-bold text-gray-800 dark:text-white mb-1">
+                          Pamokų nerasta
+                        </h4>
+                        <p className="text-gray-500 dark:text-gray-400 text-sm mb-5">
+                          Pagal užklausą „{trimmedQuery}“ nepavyko rasti atitinkančių pamokų. Pabandykite kitus raktinius žodžius.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="px-5 py-2.5 rounded-lg bg-primary-600 text-white text-sm font-medium hover:bg-primary-700 transition-colors"
+                        >
+                          Išvalyti paiešką
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {TOPICS.map((topic) => (
+                      <TopicCard 
+                        key={topic.id} 
+                        topic={topic} 
+                        completedLessons={completedLessons}
+                        onClick={() => handleTopicClick(topic)} 
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
